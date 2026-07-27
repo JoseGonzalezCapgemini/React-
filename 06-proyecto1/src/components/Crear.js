@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
+import { SaveInStorage } from '../helper/SaveInStorage';
 
-export const Crear = () => {
+export const Crear = ({setListState}) => {
 
     const componentTitle = "Add Movie";
     const [movieState, setMovieState] = useState({
@@ -28,10 +29,18 @@ export const Crear = () => {
         setMovieState(movie);
         console.log(movieState);
 
-        // Guardar en local Storage
-        localStorage.setItem('movies', JSON.stringify([movie]));
+        // Update listState
+        setListState(elements => [
+            ...(elements || []), movie
+        ]);
 
+        // Guardar en local Storage
+        SaveInStorage("movies",movie);
+
+        
     }
+
+    
     return (
         <div className="add">
                   <h3 className="title">
@@ -45,7 +54,7 @@ export const Crear = () => {
                         <input 
                             type="text"
                             id="title" 
-                            name='titulo'
+                            name='title'
                             placeholder="Title" />
 
                         <textarea 

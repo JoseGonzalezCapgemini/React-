@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { Buscador } from "./components/Buscador";
 import { Crear } from "./components/Crear";
 import { Listado } from "./components/Listado";
 
 function App() {
+    const [listState, setListState] = useState([]);
+
   return (
       <div className="layout">
           <header className="header">
@@ -24,13 +27,13 @@ function App() {
           {/* <!--Contenido Principal--> */}
           <section className="content">
               {/* Aqui va el listado de peliculas */}
-              <Listado />
+              <Listado listState={listState} setListState={setListState}/>
           </section>
 
           <aside className="lateral">
               <Buscador />
 
-              <Crear />
+              <Crear setListState={setListState}/>
           </aside>
 
           <footer>
